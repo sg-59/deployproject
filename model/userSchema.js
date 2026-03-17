@@ -7,4 +7,4 @@ const userData=new mongoose.Schema({
     age:{type:Number,required:true},
     password:{type:String,required:true}
 })
-module.exports=mongoose.model('user',userData)
+module.exports=mongoose.model('user',userData) 

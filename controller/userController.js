@@ -1,5 +1,6 @@
 const user =require('../model/userSchema')
 const argon=require('argon2')
+const jwt=require('jsonwebtoken')
 async function uploadDataInDatabase(req,res){
        try{
            req.body.password= await argon.hash(req.body.password)     
@@ -26,7 +27,8 @@ if(!dataBaseData){
 }
 
   if (await argon.verify(dataBaseData.password, req.body.password)) {
-   return res.status(200).json("login success")
+    let token=await jwt.sign({id:dataBaseData._id},"hello",{expiresIn:"1d"})
+   return res.status(200).json({message:"login success",token,userId:dataBaseData._id})
   } else {
      return res.status(401).json("Incrrect password")
   } 
